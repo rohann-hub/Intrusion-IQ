@@ -282,7 +282,7 @@ Notable per-class F1 scores (XGBoost):
 ## 9. Inference Pipeline (Two-Stage)
 ### Overview
 
-![image](IntrusionIQ%20.png "Pipeline Overview")
+![image](IntrusionIQ.png "Pipeline Overview")
 ### Stage 1 — Parallel OR Ensemble
 
 Every incoming network flow is evaluated by **two detectors simultaneously**:
