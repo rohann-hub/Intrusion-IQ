@@ -24,7 +24,7 @@ export default function AttackTypeChart({ attackEntries }) {
 
   const chartData = useMemo(() => {
     if (!hasData) {
-      return [{ name: 'No attacks', value: 1, itemStyle: { color: '#52525b' } }];
+      return [{ name: 'No attacks', value: 1, itemStyle: { color: '#CBD5E1' } }];
     }
 
     return normalizedEntries.map(([name, value], index) => ({
@@ -52,9 +52,9 @@ export default function AttackTypeChart({ attackEntries }) {
     animationDuration: 650,
     tooltip: {
       trigger: 'item',
-      backgroundColor: 'rgba(9, 16, 25, 0.95)',
-      borderColor: 'rgba(148, 163, 184, 0.24)',
-      textStyle: { color: '#e2e8f0' },
+      backgroundColor: 'rgba(255, 255, 255, 0.96)',
+      borderColor: '#E2E8F0',
+      textStyle: { color: '#18181B' },
       formatter: hasData
         ? (params) => `${params.name}: ${params.percent.toFixed(2)}%`
         : () => 'No attack classes detected',
@@ -68,8 +68,8 @@ export default function AttackTypeChart({ attackEntries }) {
         padAngle: 1,
         avoidLabelOverlap: true,
         itemStyle: {
-          borderColor: 'rgba(241, 245, 249, 0.12)',
-          borderWidth: 1,
+          borderColor: '#FFFFFF',
+          borderWidth: 2,
         },
         label: {
           show: false,
@@ -94,16 +94,16 @@ export default function AttackTypeChart({ attackEntries }) {
       <div className="space-y-2 pr-1">
         {hasData ? (
           labelRows.map((row) => (
-            <div key={row.name} className="flex items-start gap-2.5 text-base leading-6 text-zinc-200">
+            <div key={row.name} className="flex items-start gap-2.5 text-base leading-6 text-slate-700">
               <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: row.color }} />
               <span className="min-w-0">
-                <span className="break-words font-semibold text-zinc-100">{row.name}</span>
-                <span className="ml-1 text-zinc-300">{row.percent.toFixed(2)}%</span>
+                <span className="break-words font-semibold text-[#18181B]">{row.name}</span>
+                <span className="ml-1 text-slate-600">{row.percent.toFixed(2)}%</span>
               </span>
             </div>
           ))
         ) : (
-          <p className="text-sm text-zinc-500">No attack classes detected.</p>
+          <p className="text-sm text-slate-500">No attack classes detected.</p>
         )}
       </div>
     </div>

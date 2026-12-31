@@ -56,15 +56,15 @@ function getSeverity(entry) {
 
 function severityClass(severity) {
   if (severity === 'Critical') {
-    return 'border-rose-300/35 bg-rose-300/12 text-rose-100';
+    return 'border-rose-200 bg-rose-100 font-medium text-rose-800';
   }
   if (severity === 'High') {
-    return 'border-orange-300/35 bg-orange-300/12 text-orange-100';
+    return 'border-orange-200 bg-orange-100 font-medium text-orange-800';
   }
   if (severity === 'Medium') {
-    return 'border-amber-300/35 bg-amber-300/12 text-amber-100';
+    return 'border-amber-200 bg-amber-100 font-medium text-amber-800';
   }
-  return 'border-emerald-300/35 bg-emerald-300/12 text-emerald-100';
+  return 'border-[#B5E024] bg-[#E7F9B8] font-medium text-[#365314]';
 }
 
 function toCsv(rows) {
@@ -213,11 +213,11 @@ export default function ResultsPanel({ results, isProcessing, lastAnalyzedAt }) 
   const sortIndicator = sortDirection === 'asc' ? '^' : 'v';
 
   return (
-    <article id="results" className="rounded-3xl border border-white/10 bg-white/[0.035] p-7 shadow-[0_18px_50px_rgba(0,0,0,0.26)] backdrop-blur-xl">
+    <article id="results" className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-[0_8px_30px_rgba(15,23,42,0.04)]">
       <div className="mb-5 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-3xl">
-          <p className="mb-2 text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-lime-300">Prediction output</p>
-          <h3 className="text-[clamp(1.25rem,1.5vw,1.7rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-zinc-50">
+          <p className="mb-2 text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-[#4D7C0F]">Prediction output</p>
+          <h3 className="text-[clamp(1.25rem,1.5vw,1.7rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-[#18181B]">
             Threat summary
           </h3>
         </div>
@@ -226,7 +226,7 @@ export default function ResultsPanel({ results, isProcessing, lastAnalyzedAt }) 
           type="button"
           onClick={handleExportCsv}
           disabled={!canExport}
-          className="rounded-full border border-cyan-300/30 bg-cyan-300/10 px-3.5 py-2 text-sm font-medium text-cyan-100 transition hover:bg-cyan-300/20 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-full border border-[#1C1E21] bg-[#1C1E21] px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-[#2E3136] disabled:cursor-not-allowed disabled:opacity-40"
         >
           Export results CSV
         </button>
@@ -237,32 +237,32 @@ export default function ResultsPanel({ results, isProcessing, lastAnalyzedAt }) 
       {results ? (
         <div className="grid gap-5">
           <div className="grid gap-5 lg:grid-cols-2">
-            <section className="flex h-full flex-col rounded-[22px] border border-white/10 bg-white/2 p-5">
+            <section className="flex h-full flex-col rounded-[22px] border border-slate-200/80 bg-[#F8FAFC] p-5">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div>
-                  <h4 className="m-0 text-base font-semibold tracking-[-0.03em] text-zinc-50">Benign vs attack share</h4>
-                  <p className="m-0 mt-1 text-sm text-zinc-500">Updated after each upload</p>
+                  <h4 className="m-0 text-base font-semibold tracking-[-0.03em] text-[#18181B]">Benign vs attack share</h4>
+                  <p className="m-0 mt-1 text-sm text-slate-500">Updated after each upload</p>
                 </div>
               </div>
 
               <div className="mx-auto flex w-full max-w-195 flex-1 items-center">
                 <ThreatChart benignCount={benignCount} attackCount={attackCount} totalFlows={totalFlows} />
               </div>
-              <p className="mt-auto pt-3 text-center text-xs uppercase tracking-[0.14em] text-zinc-500">Benign and attack ring comparison</p>
+              <p className="mt-auto pt-3 text-center text-xs uppercase tracking-[0.14em] text-slate-400">Benign and attack ring comparison</p>
             </section>
 
-            <section className="rounded-[22px] border border-white/10 bg-white/2 p-5">
+            <section className="rounded-[22px] border border-slate-200/80 bg-[#F8FAFC] p-5">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div>
-                  <h4 className="m-0 text-base font-semibold tracking-[-0.03em] text-zinc-50">Attack type share</h4>
-                  <p className="m-0 mt-1 text-sm text-zinc-500">Distribution across detected attack families</p>
+                  <h4 className="m-0 text-base font-semibold tracking-[-0.03em] text-[#18181B]">Attack type share</h4>
+                  <p className="m-0 mt-1 text-sm text-slate-500">Distribution across detected attack families</p>
                 </div>
               </div>
 
               <div className="mx-auto w-full max-w-195">
                 <AttackTypeChart attackEntries={attackEntries} />
               </div>
-              <p className="mt-3 text-center text-xs uppercase tracking-[0.14em] text-zinc-500">Attack share by family (percentage)</p>
+              <p className="mt-3 text-center text-xs uppercase tracking-[0.14em] text-slate-400">Attack share by family (percentage)</p>
             </section>
           </div>
 
@@ -275,33 +275,33 @@ export default function ResultsPanel({ results, isProcessing, lastAnalyzedAt }) 
           </div>
 
           <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(300px,0.5fr)]">
-            <section className="rounded-[22px] border border-white/10 bg-white/2 p-5">
-              <h4 className="m-0 text-base font-semibold tracking-[-0.03em] text-zinc-50">Confidence score distribution</h4>
-              <p className="m-0 mt-1 text-sm text-zinc-500">Histogram over binary confidence values for all predicted flows.</p>
+            <section className="rounded-[22px] border border-slate-200/80 bg-[#F8FAFC] p-5">
+              <h4 className="m-0 text-base font-semibold tracking-[-0.03em] text-[#18181B]">Confidence score distribution</h4>
+              <p className="m-0 mt-1 text-sm text-slate-500">Histogram over binary confidence values for all predicted flows.</p>
               <div className="mt-4">
                 <ConfidenceHistogram predictions={results?.predictions} />
               </div>
             </section>
 
-            <section className="rounded-[22px] border border-white/10 bg-white/2 p-5">
-              <h4 className="m-0 text-base font-semibold tracking-[-0.03em] text-zinc-50">Top suspicious flows</h4>
-              <p className="m-0 mt-1 text-sm text-zinc-500">Top 5 ATTACK predictions ranked by confidence.</p>
+            <section className="rounded-[22px] border border-slate-200/80 bg-[#F8FAFC] p-5">
+              <h4 className="m-0 text-base font-semibold tracking-[-0.03em] text-[#18181B]">Top suspicious flows</h4>
+              <p className="m-0 mt-1 text-sm text-slate-500">Top 5 ATTACK predictions ranked by confidence.</p>
               <div className="mt-4 grid gap-2">
                 {topSuspicious.length > 0 ? topSuspicious.map((row) => (
-                  <div key={row.id} className="flex items-center justify-between rounded-[14px] border border-white/10 bg-black/20 px-3 py-2 text-sm">
-                    <span className="text-zinc-200">Flow {formatCount(row.flowNumber)} - {row.attackType}</span>
-                    <span className="font-mono text-zinc-100">{(row.confidence * 100).toFixed(2)}%</span>
+                  <div key={row.id} className="flex items-center justify-between rounded-[14px] border border-slate-200/80 bg-white px-3 py-2 text-sm">
+                    <span className="font-medium text-[#18181B]">Flow {formatCount(row.flowNumber)} - {row.attackType}</span>
+                    <span className="font-mono font-medium text-[#18181B]">{(row.confidence * 100).toFixed(2)}%</span>
                   </div>
-                )) : <p className="text-sm text-zinc-500">No suspicious flows in this run.</p>}
+                )) : <p className="text-sm text-slate-500">No suspicious flows in this run.</p>}
               </div>
             </section>
           </div>
 
-          <section className="rounded-[22px] border border-white/10 bg-white/2 p-5">
+          <section className="rounded-[22px] border border-slate-200/80 bg-[#F8FAFC] p-5">
             <div className="mb-4 flex flex-col gap-3 xl:flex-row xl:items-end xl:justify-between">
               <div>
-                <h4 className="m-0 text-base font-semibold tracking-[-0.03em] text-zinc-50">Per-flow prediction table</h4>
-                <p className="m-0 mt-1 text-sm text-zinc-500">Sortable and filterable flow-level output with review highlights.</p>
+                <h4 className="m-0 text-base font-semibold tracking-[-0.03em] text-[#18181B]">Per-flow prediction table</h4>
+                <p className="m-0 mt-1 text-sm text-slate-500">Sortable and filterable flow-level output with review highlights.</p>
               </div>
 
               <div className="grid gap-3 xl:min-w-190">
@@ -315,11 +315,11 @@ export default function ResultsPanel({ results, isProcessing, lastAnalyzedAt }) 
                         key={option.value}
                         type="button"
                         onClick={() => setStageFilter(option.value)}
-                        className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-sm transition ${isActive ? 'border-lime-300/35 bg-lime-300/10 text-zinc-50 shadow-[0_0_0_1px_rgba(163,230,53,0.12)]' : 'border-white/10 bg-black/25 text-zinc-300 hover:border-white/20 hover:bg-white/6 hover:text-zinc-50'}`}
+                        className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-sm transition ${isActive ? 'border-[#B5E024] bg-[#C8F135] font-medium text-[#18181B] shadow-sm' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-100 hover:text-[#18181B]'}`}
                         aria-pressed={isActive}
                       >
                         <span>{option.label}</span>
-                        <span className="rounded-full border border-white/10 bg-black/20 px-2 py-0.5 text-[0.7rem] text-zinc-400">
+                        <span className={`rounded-full border px-2 py-0.5 text-[0.7rem] ${isActive ? 'border-[#18181B]/15 bg-[#18181B]/10 text-[#18181B]' : 'border-slate-200 bg-[#F4F5F7] text-slate-500'}`}>
                           {formatCount(count)}
                         </span>
                       </button>
@@ -327,12 +327,12 @@ export default function ResultsPanel({ results, isProcessing, lastAnalyzedAt }) 
                   })}
                 </div>
 
-                <div className="flex items-center gap-3 rounded-full border border-white/10 bg-black/25 px-3 py-2">
-                  <span className="text-[0.72rem] uppercase tracking-[0.16em] text-zinc-500">Search</span>
+                <div className="flex items-center gap-3 rounded-full border border-slate-200 bg-white px-3.5 py-2">
+                  <span className="text-[0.72rem] uppercase tracking-[0.16em] text-slate-400">Search</span>
                   <input
                     value={searchText}
                     onChange={event => setSearchText(event.target.value)}
-                    className="w-full bg-transparent text-sm text-zinc-100 outline-none placeholder:text-zinc-500"
+                    className="w-full bg-transparent text-sm text-[#18181B] outline-none placeholder:text-slate-400"
                     placeholder="Filter by flow, label, attack type"
                   />
                 </div>
@@ -340,14 +340,14 @@ export default function ResultsPanel({ results, isProcessing, lastAnalyzedAt }) 
             </div>
 
             {sortedRows.length > MAX_ROWS_RENDERED ? (
-              <p className="mb-3 text-xs uppercase tracking-[0.12em] text-amber-200">
+              <p className="mb-3 text-xs uppercase tracking-[0.12em] text-amber-700">
                 Showing first {formatCount(MAX_ROWS_RENDERED)} of {formatCount(sortedRows.length)} rows for performance.
               </p>
             ) : null}
 
-            <div className="overflow-x-auto rounded-[14px] border border-white/10">
+            <div className="overflow-x-auto rounded-[14px] border border-slate-200 bg-white">
               <table className="min-w-full border-collapse text-sm">
-                <thead className="bg-white/4 text-zinc-300">
+                <thead className="bg-[#F4F5F7] text-slate-600">
                   <tr>
                     <SortableHeader label="Flow #" sortKey="flowNumber" currentSort={sortKey} direction={sortDirection} indicator={sortIndicator} onSort={handleSort} />
                     <SortableHeader label="Label" sortKey="prediction" currentSort={sortKey} direction={sortDirection} indicator={sortIndicator} onSort={handleSort} />
@@ -363,13 +363,13 @@ export default function ResultsPanel({ results, isProcessing, lastAnalyzedAt }) 
                     return (
                       <tr
                         key={row.id}
-                        className={`border-t border-white/8 ${isNeedsReview ? 'bg-amber-300/10' : 'bg-transparent'}`}
+                        className={`border-t border-slate-100 ${isNeedsReview ? 'bg-amber-50/90' : 'bg-white hover:bg-slate-50/80'}`}
                       >
-                        <td className="px-3 py-2 font-mono text-zinc-300">{formatCount(row.flowNumber)}</td>
-                        <td className="px-3 py-2 text-zinc-100">{row.prediction}</td>
-                        <td className="px-3 py-2 text-zinc-200">{row.attackType}</td>
-                        <td className="px-3 py-2 font-mono text-zinc-100">{(row.confidence * 100).toFixed(2)}%</td>
-                        <td className="px-3 py-2 text-zinc-300">{row.stage}</td>
+                        <td className="px-3 py-2 font-mono text-slate-500">{formatCount(row.flowNumber)}</td>
+                        <td className="px-3 py-2 font-medium text-[#18181B]">{row.prediction}</td>
+                        <td className="px-3 py-2 text-slate-700">{row.attackType}</td>
+                        <td className="px-3 py-2 font-mono text-[#18181B]">{(row.confidence * 100).toFixed(2)}%</td>
+                        <td className="px-3 py-2 text-slate-600">{row.stage}</td>
                         <td className="px-3 py-2">
                           <span className={`rounded-full border px-2 py-0.5 text-xs ${severityClass(row.severity)}`}>
                             {row.severity}
@@ -379,7 +379,7 @@ export default function ResultsPanel({ results, isProcessing, lastAnalyzedAt }) 
                     );
                   }) : (
                     <tr>
-                      <td className="px-3 py-4 text-zinc-500" colSpan={6}>No flows match your current filters.</td>
+                      <td className="px-3 py-4 text-slate-500" colSpan={6}>No flows match your current filters.</td>
                     </tr>
                   )}
                 </tbody>
@@ -388,13 +388,13 @@ export default function ResultsPanel({ results, isProcessing, lastAnalyzedAt }) 
           </section>
         </div>
       ) : (
-        <div className="grid gap-4 rounded-[22px] border border-dashed border-white/10 bg-white/2 p-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+        <div className="grid gap-4 rounded-[22px] border border-dashed border-sky-200 bg-[linear-gradient(135deg,#FFFFFF_0%,#EFF6FF_60%,#DBEAFE_100%)] p-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
           <div>
-            <h4 className="m-0 text-base font-semibold tracking-[-0.03em] text-zinc-50">No traffic loaded</h4>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">Upload a CICIDS2017 CSV to inspect benign vs attack flows, confidence distribution, per-flow classifications, and suspicious rankings.</p>
+            <h4 className="m-0 text-base font-semibold tracking-[-0.03em] text-[#18181B]">No traffic loaded</h4>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Upload a CICIDS2017 CSV to inspect benign vs attack flows, confidence distribution, per-flow classifications, and suspicious rankings.</p>
           </div>
-          <div className="grid gap-2 rounded-[18px] border border-white/10 bg-white/2.5 p-4 text-sm text-zinc-500">
-            <p className="m-0 text-[0.72rem] uppercase tracking-[0.18em] text-zinc-500">What appears here</p>
+          <div className="grid gap-2 rounded-[18px] border border-white bg-white/90 p-4 text-sm text-slate-600 shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
+            <p className="m-0 text-[0.72rem] uppercase tracking-[0.18em] text-slate-500">What appears here</p>
             <p className="m-0">Flow totals, review count, chart distribution, ranked suspicious flows, and full per-flow table with export.</p>
           </div>
         </div>
@@ -411,7 +411,7 @@ function SortableHeader({ label, sortKey, currentSort, direction, indicator, onS
       <button
         type="button"
         onClick={() => onSort(sortKey)}
-        className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.08em] text-zinc-300 hover:text-zinc-100"
+        className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.08em] text-slate-600 hover:text-[#18181B]"
       >
         {label}
         {isActive ? <span>{indicator}</span> : <span className="opacity-30">{direction === 'asc' ? '^' : 'v'}</span>}
@@ -422,29 +422,29 @@ function SortableHeader({ label, sortKey, currentSort, direction, indicator, onS
 
 function SummaryCard({ label, value, tone = 'default' }) {
   const toneClasses = {
-    rose: 'border-rose-400/20 bg-rose-400/8',
-    emerald: 'border-emerald-400/20 bg-emerald-400/8',
-    amber: 'border-amber-300/20 bg-amber-300/10',
-    default: 'border-white/10 bg-white/2.5',
+    rose: 'border-rose-200/80 bg-rose-50/80',
+    emerald: 'border-[#CBEB8B] bg-[#F2FCE2]',
+    amber: 'border-amber-200/80 bg-amber-50/80',
+    default: 'border-slate-200/80 bg-[#F8FAFC]',
   };
 
   return (
     <div className={`grid gap-1 rounded-[18px] border px-4 py-4 ${toneClasses[tone]}`}>
-      <span className="text-[0.68rem] uppercase tracking-[0.16em] text-zinc-500">{label}</span>
-      <strong className="font-mono text-[1.05rem] text-zinc-50">{value}</strong>
+      <span className="text-[0.68rem] uppercase tracking-[0.16em] text-slate-500">{label}</span>
+      <strong className="font-mono text-[1.05rem] text-[#18181B]">{value}</strong>
     </div>
   );
 }
 
 function LoadingSkeleton() {
   return (
-    <div className="mb-5 grid gap-3 rounded-[18px] border border-white/10 bg-white/2 p-4">
-      <div className="h-4 w-56 animate-pulse rounded bg-white/10" />
-      <div className="h-20 animate-pulse rounded-[14px] bg-white/8" />
+    <div className="mb-5 grid gap-3 rounded-[18px] border border-slate-200/80 bg-[#F8FAFC] p-4">
+      <div className="h-4 w-56 animate-pulse rounded bg-slate-200" />
+      <div className="h-20 animate-pulse rounded-[14px] bg-slate-200/80" />
       <div className="grid gap-2 sm:grid-cols-3">
-        <div className="h-14 animate-pulse rounded-[14px] bg-white/8" />
-        <div className="h-14 animate-pulse rounded-[14px] bg-white/8" />
-        <div className="h-14 animate-pulse rounded-[14px] bg-white/8" />
+        <div className="h-14 animate-pulse rounded-[14px] bg-slate-200/80" />
+        <div className="h-14 animate-pulse rounded-[14px] bg-slate-200/80" />
+        <div className="h-14 animate-pulse rounded-[14px] bg-slate-200/80" />
       </div>
     </div>
   );

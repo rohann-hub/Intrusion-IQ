@@ -43,9 +43,9 @@ export default function ConfidenceHistogram({ predictions }) {
     tooltip: {
       trigger: 'axis',
       axisPointer: { type: 'shadow' },
-      backgroundColor: 'rgba(9, 16, 25, 0.95)',
-      borderColor: 'rgba(148, 163, 184, 0.24)',
-      textStyle: { color: '#e2e8f0' },
+      backgroundColor: 'rgba(255, 255, 255, 0.96)',
+      borderColor: '#E2E8F0',
+      textStyle: { color: '#18181B' },
       formatter: (items) => {
         const item = items[0];
         return `${item.axisValue}<br/>Flows: ${item.value}`;
@@ -54,15 +54,15 @@ export default function ConfidenceHistogram({ predictions }) {
     xAxis: {
       type: 'category',
       axisTick: { show: false },
-      axisLine: { lineStyle: { color: 'rgba(148, 163, 184, 0.2)' } },
-      axisLabel: { color: '#a1a1aa', fontSize: 11 },
+      axisLine: { lineStyle: { color: '#CBD5E1' } },
+      axisLabel: { color: '#64748B', fontSize: 11 },
       data: bins.map(bin => bin.label),
     },
     yAxis: {
       type: 'value',
       axisLine: { show: false },
-      splitLine: { lineStyle: { color: 'rgba(148, 163, 184, 0.12)' } },
-      axisLabel: { color: '#a1a1aa', fontSize: 11 },
+      splitLine: { lineStyle: { color: '#E2E8F0' } },
+      axisLabel: { color: '#64748B', fontSize: 11 },
     },
     series: [
       {
@@ -70,12 +70,12 @@ export default function ConfidenceHistogram({ predictions }) {
         data: bins.map(bin => bin.count),
         barWidth: '72%',
         itemStyle: {
-          color: 'rgba(56, 189, 248, 0.72)',
+          color: '#60A5FA',
           borderRadius: [6, 6, 0, 0],
         },
         emphasis: {
           itemStyle: {
-            color: 'rgba(132, 204, 22, 0.82)',
+            color: '#A3E635',
           },
         },
       },
@@ -83,7 +83,7 @@ export default function ConfidenceHistogram({ predictions }) {
   }), [bins]);
 
   if (!hasData) {
-    return <p className="text-sm text-zinc-500">No confidence scores available yet.</p>;
+    return <p className="text-sm text-slate-500">No confidence scores available yet.</p>;
   }
 
   return <ReactECharts option={option} className="h-[240px] w-full" notMerge lazyUpdate />;

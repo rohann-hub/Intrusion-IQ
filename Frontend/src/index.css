@@ -12,27 +12,7 @@
   }
 
   body {
-    @apply min-h-screen overflow-x-hidden bg-[#06111b] text-slate-100 font-sans antialiased;
-  }
-
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-    background-size: 72px 72px;
-    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent 90%);
-    z-index: 0;
-  }
-
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 14%, transparent 86%, rgba(255, 255, 255, 0.02));
-    z-index: 0;
+    @apply min-h-screen overflow-x-hidden bg-[#F4F5F7] text-[#18181B] font-sans antialiased;
   }
 
   * {

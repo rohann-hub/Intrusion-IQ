@@ -6,7 +6,7 @@ export default function ThreatChart({ benignCount, attackCount, totalFlows }) {
 
   const chartData = useMemo(() => {
     if (!hasData) {
-      return [{ name: 'No traffic loaded', value: 1, itemStyle: { color: '#52525b' } }];
+      return [{ name: 'No traffic loaded', value: 1, itemStyle: { color: '#CBD5E1' } }];
     }
 
     return [
@@ -38,9 +38,9 @@ export default function ThreatChart({ benignCount, attackCount, totalFlows }) {
     animationDuration: 650,
     tooltip: {
       trigger: 'item',
-      backgroundColor: 'rgba(9, 16, 25, 0.95)',
-      borderColor: 'rgba(148, 163, 184, 0.24)',
-      textStyle: { color: '#e2e8f0' },
+      backgroundColor: 'rgba(255, 255, 255, 0.96)',
+      borderColor: '#E2E8F0',
+      textStyle: { color: '#18181B' },
       formatter: hasData
         ? (params) => `${params.name}: ${params.percent.toFixed(2)}%`
         : () => 'Upload traffic data to render this chart',
@@ -53,8 +53,8 @@ export default function ThreatChart({ benignCount, attackCount, totalFlows }) {
         startAngle: 90,
         padAngle: 1,
         itemStyle: {
-          borderColor: 'rgba(241, 245, 249, 0.12)',
-          borderWidth: 1,
+          borderColor: '#FFFFFF',
+          borderWidth: 2,
         },
         label: {
           show: false,
@@ -80,17 +80,17 @@ export default function ThreatChart({ benignCount, attackCount, totalFlows }) {
         {hasData ? (
           <div className="space-y-2">
             {labelRows.map((row) => (
-              <div key={row.name} className="flex items-start gap-2.5 text-base leading-6 text-zinc-200">
+              <div key={row.name} className="flex items-start gap-2.5 text-base leading-6 text-slate-700">
                 <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: row.color }} />
                 <span className="min-w-0">
-                  <span className="break-words font-semibold text-zinc-100">{row.name}</span>
-                  <span className="ml-1 text-zinc-300">{row.percent.toFixed(2)}%</span>
+                  <span className="break-words font-semibold text-[#18181B]">{row.name}</span>
+                  <span className="ml-1 text-slate-600">{row.percent.toFixed(2)}%</span>
                 </span>
               </div>
             ))}
           </div>
         ) : (
-          <p className="text-sm text-zinc-500">No traffic loaded.</p>
+          <p className="text-sm text-slate-500">No traffic loaded.</p>
         )}
       </div>
     </div>

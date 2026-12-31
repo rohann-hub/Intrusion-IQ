@@ -11,9 +11,9 @@ export default function MetricStrip({ metrics }) {
   return (
     <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="Model metrics">
       {metricCards.map((card) => (
-        <article key={card.key} className="rounded-[20px] border border-white/10 bg-white/[0.03] px-4 py-4 shadow-[0_18px_50px_rgba(0,0,0,0.22)]">
-          <p className="text-[0.68rem] uppercase tracking-[0.18em] text-zinc-500">{card.label}</p>
-          <h3 className="mt-2 font-mono text-[1.25rem] font-semibold tracking-[-0.03em] text-zinc-50">{formatPercent(metrics[card.key])}</h3>
+        <article key={card.key} className="rounded-[20px] border border-slate-200/80 bg-white px-4 py-4 shadow-[0_8px_30px_rgba(15,23,42,0.04)]">
+          <p className="text-[0.68rem] uppercase tracking-[0.18em] text-slate-500">{card.label}</p>
+          <h3 className="mt-2 font-mono text-[1.25rem] font-semibold tracking-[-0.03em] text-[#18181B]">{formatPercent(metrics[card.key])}</h3>
         </article>
       ))}
     </section>
